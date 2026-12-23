@@ -2,90 +2,160 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#166534" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#176b5d" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12443a" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Controle simples de figurinhas da FIFA World Cup 26 por ditado." />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-display" />
+    <link rel="preload" href="./assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="preload" href="./src/data/album.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="./src/js/app.js" />
+    <link rel="modulepreload" href="./src/js/album-view.js" />
+    <link rel="modulepreload" href="./src/js/collection.js" />
+    <link rel="modulepreload" href="./src/js/export.js" />
+    <link rel="modulepreload" href="./src/js/match-list.js" />
+    <link rel="modulepreload" href="./src/js/parser.js" />
+    <link rel="modulepreload" href="./src/js/sheet.js" />
+    <link rel="modulepreload" href="./src/js/storage.js" />
+    <link rel="modulepreload" href="./src/js/structured-list.js" />
+    <link rel="modulepreload" href="./src/js/templates.js" />
     <title>FIFA World Cup 26</title>
   </head>
   <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <div class="topbar-content">
-          <p class="topbar-tag">Álbum de Figurinhas</p>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.3-4.3" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" /></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5" /></symbol>
+      <symbol id="i-sticker" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" /><path d="M12 9v6m-3-3h6" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M11 6.5h9M11 12h9M11 17.5h9M3.5 6.5l1.4 1.4L7.5 5M3.5 12l1.4 1.4 2.6-2.9M3.5 17.5l1.4 1.4L7.5 16" /></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5M4.5 9.5H14a5 5 0 0 1 0 10h-3" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5m0 3.2v.1" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path class="solid" d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" /></symbol>
+    </svg>
+
+    <div class="app">
+      <header class="panel">
+        <div class="summary">
           <h1 id="albumName">FIFA World Cup 26</h1>
+          <p class="remaining" id="remaining"></p>
+          <div class="meter" id="albumMeter" role="progressbar" aria-label="Progresso do álbum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          <p class="tally"><span id="albumTally"></span><strong id="albumPercent"></strong></p>
+          <div class="exports">
+            <button class="btn btn-quiet" id="exportMissingButton" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>Exportar faltantes</button>
+            <button class="btn btn-quiet" id="exportOwnedButton" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>Exportar possuídas</button>
+          </div>
+        </div>
+
+        <div class="composer-slot" id="composerSlot">
+          <section class="composer" id="composer" aria-label="Registrar e conferir figurinhas">
+            <div class="tabs" role="tablist" aria-label="O que você quer fazer">
+              <button class="tab" id="registerTab" type="button" role="tab" aria-controls="registerPanel" aria-selected="true">Registrar</button>
+              <button class="tab" id="checkTab" type="button" role="tab" aria-controls="checkPanel" aria-selected="false" tabindex="-1">Conferir lista</button>
+            </div>
+
+            <div id="registerPanel" role="tabpanel" aria-labelledby="registerTab">
+              <form id="entryForm">
+                <label for="commandInput">Fale ou digite as figurinhas</label>
+                <textarea id="commandInput" name="commands" rows="3" autocomplete="off" autocapitalize="sentences" placeholder="Brasil 12, 14 e 18, França 20" aria-describedby="commandHint"></textarea>
+                <p class="hint" id="commandHint"><span class="touch-only">Dite pelo microfone do teclado.</span><span class="mouse-only">Enter registra. Shift + Enter quebra a linha.</span></p>
+                <button class="btn btn-act" id="registerButton" type="submit">Registrar</button>
+              </form>
+              <div class="output" id="entryPreview"></div>
+              <div class="output" id="registerResults" aria-live="polite"></div>
+            </div>
+
+            <div id="checkPanel" role="tabpanel" aria-labelledby="checkTab" hidden>
+              <form id="checkListForm">
+                <label for="checkListInput">Lista para conferir</label>
+                <textarea id="checkListInput" name="checklist" rows="3" autocomplete="off" autocapitalize="characters" placeholder="BRA 12, 14 15&#10;CC 1, 2" aria-describedby="checkHint"></textarea>
+                <p class="hint" id="checkHint">Cole a lista de um amigo. Seu álbum não muda.</p>
+                <button class="btn btn-act" type="submit">Verificar lista</button>
+              </form>
+              <div class="output" id="checkResults" aria-live="polite"></div>
+            </div>
+          </section>
         </div>
       </header>
-      <main class="main-layout">
-        <aside class="sidebar-panel">
-          <section class="register-panel" aria-labelledby="registerTitle">
-            <div class="progress-summary" id="progressSummary" aria-live="polite"></div>
-            <form id="entryForm">
-              <div class="field-header">
-                <label id="registerTitle" for="commandInput">Fale ou digite as figurinhas</label>
-                <span class="field-hint">Dite pelo microfone do teclado</span>
-              </div>
-              <textarea id="commandInput" name="commands" rows="3" autocomplete="off" autocapitalize="sentences" placeholder="Ex: Brasil 12, Argentina 8, França 20..."></textarea>
-              <button class="primary-action" type="submit">
-                <span>Registrar</span>
-              </button>
-              <div class="action-buttons-group">
-                <button class="secondary-action" id="exportMissingButton" type="button">Exportar faltantes</button>
-                <button class="secondary-action" id="exportOwnedButton" type="button">Exportar possuídas</button>
-                <button class="secondary-action" id="checkListToggleButton" type="button" aria-expanded="false">Conferir lista</button>
-              </div>
-            </form>
-            <form class="check-list-form" id="checkListForm" hidden>
-              <div class="field-header">
-                <label for="checkListInput">Lista para conferir</label>
-                <span class="field-hint">Cole a lista de um amigo</span>
-              </div>
-              <textarea id="checkListInput" name="checklist" rows="3" autocomplete="off" autocapitalize="characters" placeholder="BRA 12, 14 15&#10;CC 1, 2"></textarea>
-              <button class="secondary-action check-submit-action" type="submit">Verificar lista</button>
-            </form>
-            <div class="result-panel" id="resultPanel" aria-live="polite"></div>
-          </section>
-        </aside>
-        <div class="content-panel">
-          <section id="homeView">
-            <section class="cards-section" aria-labelledby="teamsTitle">
-              <div class="section-header">
-                <h2 id="teamsTitle">Seleções</h2>
-              </div>
-              <div class="section-cards" id="selectionCards"></div>
-            </section>
-            <section class="cards-section" id="extrasSection" aria-labelledby="extrasTitle" hidden>
-              <div class="section-header">
-                <h2 id="extrasTitle">Outras figurinhas</h2>
-              </div>
-              <div class="section-cards" id="extraCards"></div>
-            </section>
-          </section>
-          <section id="detailView" hidden aria-labelledby="detailTitle">
-            <button class="back-button" id="detailBackButton" type="button">
-              <span class="back-arrow" aria-hidden="true">←</span>
-              <span>Seleções</span>
-            </button>
-            <div class="detail-heading">
-              <div class="detail-info">
-                <p id="detailProgress"></p>
-                <h2 id="detailTitle"></h2>
-              </div>
-              <div class="legend">
-                <span class="legend-item"><i class="owned-dot"></i> Possuída</span>
-                <span class="legend-item"><i class="missing-dot"></i> Faltante</span>
+
+      <main class="album">
+        <div class="failure" id="failure" role="alert" hidden>
+          <h2>O álbum não abriu</h2>
+          <p id="failureMessage"></p>
+          <button class="btn btn-act" id="retryButton" type="button">Tentar de novo</button>
+        </div>
+
+        <section class="home" id="homeView" aria-label="Seleções">
+          <div class="toolbar">
+            <nav class="ruler" id="groupRuler" aria-label="Ir para o grupo"></nav>
+            <div class="finder">
+              <label class="search">
+                <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                <span class="sr-only">Buscar seleção por nome ou código</span>
+                <input id="teamSearch" type="search" placeholder="Buscar seleção" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+              </label>
+              <button class="toggle" id="incompleteToggle" type="button" aria-pressed="false" hidden>Só incompletas</button>
+            </div>
+          </div>
+          <div class="groups" id="groups"></div>
+          <div class="no-match" id="noMatch" role="status" hidden>
+            <p id="noMatchMessage"></p>
+            <button class="btn btn-plain" id="clearFiltersButton" type="button">Mostrar todas</button>
+          </div>
+        </section>
+
+        <section class="detail" id="detailView" aria-labelledby="detailTitle" hidden>
+          <header class="team" id="teamHeader">
+            <div class="team-nav">
+              <a class="nav-button" id="detailBackButton" href="#/"><svg class="icon" aria-hidden="true"><use href="#i-back" /></svg>Seleções</a>
+              <div class="pager">
+                <a class="nav-button nav-square" id="previousTeam" href="#/"><svg class="icon" aria-hidden="true"><use href="#i-prev" /></svg></a>
+                <a class="nav-button nav-square" id="nextTeam" href="#/"><svg class="icon" aria-hidden="true"><use href="#i-next" /></svg></a>
               </div>
             </div>
-            <div class="sticker-grid" id="stickerGrid"></div>
-          </section>
-        </div>
+            <div class="team-id">
+              <img class="team-flag" id="teamFlag" alt="" width="96" height="96" />
+              <h2 id="detailTitle" tabindex="-1"></h2>
+            </div>
+            <div class="team-bar">
+              <span id="detailCode"></span>
+              <span id="detailGroup"></span>
+              <strong id="detailProgress"></strong>
+            </div>
+          </header>
+          <div class="detail-body">
+            <div class="sticker-grid" id="stickerGrid" role="group"></div>
+            <p class="tip"><span class="touch-only">Toque</span><span class="mouse-only">Clique</span> em um número para marcar ou desmarcar.</p>
+            <section class="mates" id="mates" aria-labelledby="matesTitle">
+              <h3 id="matesTitle"></h3>
+              <div class="cards" id="mateCards"></div>
+            </section>
+          </div>
+        </section>
       </main>
+
+      <nav class="dock" aria-label="Ações">
+        <button class="btn btn-act" id="dockRegister" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-sticker" /></svg>Registrar</button>
+        <button class="btn btn-ghost" id="dockCheck" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-list" /></svg>Conferir lista</button>
+      </nav>
     </div>
+
+    <dialog class="sheet" id="sheet" aria-label="Registrar e conferir figurinhas">
+      <div class="sheet-handle" id="sheetHandle">
+        <span class="grip" aria-hidden="true"></span>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </dialog>
+
+    <p class="toast" id="toast" role="status"></p>
+    <p class="sr-only" id="announcer" role="status"></p>
     <script type="module" src="./src/js/app.js"></script>
   </body>
 </html>

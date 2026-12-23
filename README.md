@@ -17,7 +17,9 @@
   * 48 seleções participantes;
   * Seção especial **FWC** (0 a 19);
   * Seção especial **Coca-Cola** (1 a 14).
-* 🎯 **Grade Visual e Correção Rápida**: Veja a porcentagem e total de cada seleção. Toque em qualquer número na grade para alternar instantaneamente entre possuída e faltante.
+* 🎯 **Álbum Visual e Correção Rápida**: Seleções organizadas por grupo da Copa, com bandeira, total, porcentagem e uma miniatura da página. Toque em qualquer número para colar ou descolar a figurinha.
+* 💻 **Computador e Celular**: No computador, o registro fica sempre à vista ao lado do álbum. No celular, a barra inferior abre o registro em qualquer tela.
+* ↩️ **Prévia e Desfazer**: O app mostra o que entendeu enquanto você digita ou dita, e um toque desfaz o último registro.
 
 ---
 
@@ -39,9 +41,9 @@ O app aceita digitação ou ditado flexível no campo de registro e na conferên
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **Frontend**: HTML5 Semântico, CSS3 Moderno (Mobile-first, paleta esportiva), Vanilla JavaScript (ES Modules, sem frameworks).
+* **Frontend**: HTML5 Semântico, CSS3 Moderno (Mobile-first, modo claro e escuro), Vanilla JavaScript (ES Modules, sem frameworks).
 * **PWA & Cache**: Service Worker com estratégia de cache offline e Web App Manifest.
-* **Testes Automatizados**: Node.js Test Runner nativo (`node --test`) com 150 testes cobrindo gramática, parsing e lógica de coleção.
+* **Testes Automatizados**: Node.js Test Runner nativo (`node --test`) com 166 testes cobrindo gramática, parsing, lógica de coleção, dados da interface e cache offline.
 * **Hospedagem & Deploy**: Cloudflare Workers (Static Assets) gerenciado via Wrangler.
 
 ---
@@ -82,12 +84,12 @@ O app aceita digitação ou ditado flexível no campo de registro e na conferên
 ## 📦 Estrutura de Pastas
 
 ```text
-├── assets/             # Ícones do PWA e favicons
+├── assets/             # Ícones do PWA, bandeiras (flags/) e fonte (fonts/)
 ├── dist/               # Arquivos gerados para deploy
 ├── scripts/            # Scripts utilitários de build (build.mjs)
 ├── src/
 │   ├── data/           # Catálogo estático do álbum (album.json)
-│   ├── js/             # Módulos JS (app, collection, parser, storage, export, etc.)
+│   ├── js/             # Módulos JS (app, templates, sheet, collection, parser, storage, export, etc.)
 │   └── styles.css      # Estilos globais e componentes da UI
 ├── tests/              # Suíte de testes unitários (Node test runner)
 ├── index.html          # Ponto de entrada da aplicação
@@ -101,3 +103,5 @@ O app aceita digitação ou ditado flexível no campo de registro e na conferên
 ## 📄 Licença
 
 Este projeto é de uso pessoal e educacional. Todos os direitos sobre as marcas, seleções e nomes da competição pertencem aos seus respectivos proprietários.
+
+As bandeiras vêm do projeto [circle-flags](https://github.com/HatScripts/circle-flags) (licença MIT) e a fonte é a [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License). As licenças estão em `assets/flags/LICENSE.md` e `assets/fonts/OFL.txt`.

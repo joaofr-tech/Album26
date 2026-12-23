@@ -1,6 +1,116 @@
 {
   "id": "fifa-world-cup-26",
   "name": "FIFA World Cup 26",
+  "groups": [
+    {
+      "id": "A",
+      "sections": [
+        "mexico",
+        "africa-do-sul",
+        "coreia-do-sul",
+        "tchequia"
+      ]
+    },
+    {
+      "id": "B",
+      "sections": [
+        "canada",
+        "bosnia-herzegovina",
+        "catar",
+        "suica"
+      ]
+    },
+    {
+      "id": "C",
+      "sections": [
+        "brasil",
+        "marrocos",
+        "haiti",
+        "escocia"
+      ]
+    },
+    {
+      "id": "D",
+      "sections": [
+        "estados-unidos",
+        "paraguai",
+        "australia",
+        "turquia"
+      ]
+    },
+    {
+      "id": "E",
+      "sections": [
+        "alemanha",
+        "curacao",
+        "costa-do-marfim",
+        "equador"
+      ]
+    },
+    {
+      "id": "F",
+      "sections": [
+        "paises-baixos",
+        "japao",
+        "suecia",
+        "tunisia"
+      ]
+    },
+    {
+      "id": "G",
+      "sections": [
+        "belgica",
+        "egito",
+        "ira",
+        "nova-zelandia"
+      ]
+    },
+    {
+      "id": "H",
+      "sections": [
+        "espanha",
+        "cabo-verde",
+        "arabia-saudita",
+        "uruguai"
+      ]
+    },
+    {
+      "id": "I",
+      "sections": [
+        "franca",
+        "senegal",
+        "iraque",
+        "noruega"
+      ]
+    },
+    {
+      "id": "J",
+      "sections": [
+        "argentina",
+        "argelia",
+        "austria",
+        "jordania"
+      ]
+    },
+    {
+      "id": "K",
+      "sections": [
+        "portugal",
+        "rd-congo",
+        "uzbequistao",
+        "colombia"
+      ]
+    },
+    {
+      "id": "L",
+      "sections": [
+        "inglaterra",
+        "croacia",
+        "gana",
+        "panama"
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "argelia",
@@ -13,6 +123,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#006633",
+        "#d21034"
       ]
     },
     {
@@ -25,6 +139,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#6cace4",
+        "#ffb81c"
       ]
     },
     {
@@ -37,6 +155,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#00843d",
+        "#ffcd00"
       ]
     },
     {
@@ -49,6 +171,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#c8102e",
+        "#ffffff"
       ]
     },
     {
@@ -61,6 +187,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#c8102e",
+        "#1f1f1f"
       ]
     },
     {
@@ -74,6 +204,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#002f6c",
+        "#ffcd00"
       ]
     },
     {
@@ -88,6 +222,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ffdc02",
+        "#00843d"
       ]
     },
     {
@@ -100,6 +238,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#d80621",
+        "#ffffff"
       ]
     },
     {
@@ -113,6 +255,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ff8200",
+        "#00843d"
       ]
     },
     {
@@ -128,6 +274,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#0070df",
+        "#ce1021"
       ]
     },
     {
@@ -140,6 +290,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#fcd116",
+        "#003893"
       ]
     },
     {
@@ -152,6 +306,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#003893",
+        "#cf2027"
       ]
     },
     {
@@ -164,6 +322,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#d8131b",
+        "#171796"
       ]
     },
     {
@@ -176,6 +338,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#002b7f",
+        "#f9e814"
       ]
     },
     {
@@ -189,6 +355,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#11457e",
+        "#d7141a"
       ]
     },
     {
@@ -201,6 +371,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ffd100",
+        "#034ea2"
       ]
     },
     {
@@ -213,6 +387,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ce1126",
+        "#c09300"
       ]
     },
     {
@@ -226,6 +404,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ce1124",
+        "#ffffff"
       ]
     },
     {
@@ -239,6 +421,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#aa151b",
+        "#f1bf00"
       ]
     },
     {
@@ -252,6 +438,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#002395",
+        "#e1000f"
       ]
     },
     {
@@ -266,6 +456,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#1f1f1f",
+        "#ffcc00"
       ]
     },
     {
@@ -279,6 +473,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#fcd116",
+        "#006b3f"
       ]
     },
     {
@@ -291,6 +489,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#00209f",
+        "#d21034"
       ]
     },
     {
@@ -304,6 +506,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#1b7f36",
+        "#da0000"
       ]
     },
     {
@@ -317,6 +523,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ce1126",
+        "#1f1f1f"
       ]
     },
     {
@@ -330,6 +540,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#1f1f1f",
+        "#ce1126"
       ]
     },
     {
@@ -343,6 +557,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#0b1f5c",
+        "#bc002d"
       ]
     },
     {
@@ -357,6 +575,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#cd2e3a",
+        "#0047a0"
       ]
     },
     {
@@ -372,6 +594,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#006c35",
+        "#ffffff"
       ]
     },
     {
@@ -388,6 +614,10 @@
       ],
       "checklistAliases": [
         "MAR"
+      ],
+      "colors": [
+        "#c1272d",
+        "#006233"
       ]
     },
     {
@@ -400,6 +630,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#006847",
+        "#ce1126"
       ]
     },
     {
@@ -414,6 +648,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ff6a13",
+        "#1e4785"
       ]
     },
     {
@@ -427,6 +665,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ba0c2f",
+        "#00205b"
       ]
     },
     {
@@ -440,6 +682,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#00247d",
+        "#cc142b"
       ]
     },
     {
@@ -452,6 +698,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#072357",
+        "#da121a"
       ]
     },
     {
@@ -465,6 +715,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#d52b1e",
+        "#0038a8"
       ]
     },
     {
@@ -477,6 +731,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#da291c",
+        "#046a38"
       ]
     },
     {
@@ -490,6 +748,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#8a1538",
+        "#ffffff"
       ]
     },
     {
@@ -504,6 +766,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#ffb81c",
+        "#007749"
       ]
     },
     {
@@ -517,6 +783,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#005eb8",
+        "#ffffff"
       ]
     },
     {
@@ -529,6 +799,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#00853f",
+        "#fdef42"
       ]
     },
     {
@@ -542,6 +816,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#da291c",
+        "#ffffff"
       ]
     },
     {
@@ -555,6 +833,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#fecc02",
+        "#005b99"
       ]
     },
     {
@@ -567,6 +849,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#e70013",
+        "#ffffff"
       ]
     },
     {
@@ -581,6 +867,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#e30a17",
+        "#ffffff"
       ]
     },
     {
@@ -594,6 +884,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#55b5e5",
+        "#1f1f1f"
       ]
     },
     {
@@ -610,6 +904,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#0a3161",
+        "#b31942"
       ]
     },
     {
@@ -623,6 +921,10 @@
       "numberRange": [
         1,
         20
+      ],
+      "colors": [
+        "#0099b5",
+        "#1b7f36"
       ]
     },
     {
@@ -636,6 +938,10 @@
       "numberRange": [
         0,
         19
+      ],
+      "colors": [
+        "#0f5347",
+        "#f2c94c"
       ]
     },
     {
@@ -649,6 +955,10 @@
       "numberRange": [
         1,
         14
+      ],
+      "colors": [
+        "#e4002b",
+        "#ffffff"
       ]
     }
   ]

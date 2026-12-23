@@ -434,3 +434,67 @@ A v4 altera o formato de exportacao para o mesmo padrao estruturado usado em lis
 - Exportar possuidas abre WhatsApp com uma mensagem no mesmo padrao.
 - Exportar faltantes e exportar possuidas nao alteram a colecao salva.
 - Registro, conferencia de lista e exportacao para WhatsApp continuam funcionando.
+
+## SPEC v5
+
+### Objetivo
+
+A v5 refaz a interface para computador e celular, sem mudar os dados salvos, a gramatica de registro nem o formato de exportacao.
+
+### Ideia visual
+
+- O app se parece com o album de papel: painel verde, paginas claras e a cor fica com as selecoes.
+- Figurinha possuida aparece colada, com moldura e as cores da selecao. Faltante e o espaco vazio, com borda tracejada. Esta regra substitui o verde com check da v1.
+- O estado nunca depende so da cor: muda tambem a forma e o texto lido pelo leitor de tela.
+- Amarelo marca apenas a acao principal.
+
+### Album
+
+- Selecoes agrupadas de A a L, como na Copa. FWC e Coca-Cola ficam em `Outras figurinhas`.
+- Cada card mostra bandeira, codigo, nome, `possuidas / total`, porcentagem e uma miniatura da pagina com os numeros que ja existem.
+- Selecao completa vira uma figurinha inteira, com o aviso `Completa`.
+- A regua de grupos mostra o quanto cada grupo esta cheio e leva ate ele.
+- Busca por nome, codigo ou grupo. `Enter` abre a primeira selecao encontrada.
+- `So incompletas` esconde as selecoes completas.
+
+### Pagina da selecao
+
+- Tem endereco proprio, por exemplo `#/brasil`. O voltar do navegador e do celular funciona.
+- A pagina abre sempre no topo, mesmo se o album ainda estava rolando. Tocar na tela para a rolagem da regua.
+- Ao voltar, o album abre no mesmo ponto da rolagem.
+- Setas levam a selecao anterior e a proxima. Os cards do mesmo grupo ficam embaixo.
+- O codigo mostrado e o impresso na figurinha (`MAR`). A exportacao continua com `MOR`.
+
+### Registro e conferencia
+
+- Enquanto o usuario digita ou dita, o app mostra o que entendeu antes de registrar.
+- O resultado separa novas, repetidas e erros. Erro em um item nao impede os outros.
+- `Desfazer` remove apenas as figurinhas do ultimo registro e devolve o texto ao campo.
+- `Conferir lista` confere sozinho ao colar.
+- Texto colado e sempre mostrado como texto, nunca como HTML.
+- No celular, as duas acoes ficam em uma barra fixa e abrem uma folha inferior, em qualquer tela.
+- No computador, ficam sempre visiveis no painel da esquerda. `Enter` registra e `Shift + Enter` quebra a linha.
+
+### Larguras
+
+- Ate 1023 px: uma coluna, 2 cards por linha no celular e 4 a partir de 700 px.
+- A partir de 1024 px: painel fixo a esquerda e album a direita.
+- A partir de 1720 px, dois grupos por linha; a partir de 2400 px, tres.
+- Com a letra do aparelho em ate 200%, nada fica cortado nem exige rolagem lateral.
+
+### Dados e PWA
+
+- `album.json` passa a ter `groups` (grupos de A a L) e `colors` (duas cores por secao).
+- Bandeiras e fonte ficam no projeto, em `assets`. O app nao depende de outros sites para abrir.
+- O service worker guarda a pagina a partir de `./` e sem redirecionamento. Guardar `./index.html` impedia abrir offline, porque a Cloudflare redireciona esse endereco para `/`.
+- Icones, bandeiras e fonte saem do cache primeiro. Pagina, estilos, codigo e dados continuam vindo da rede primeiro.
+- Todo arquivo novo em `src/js` entra na lista do `sw.js` e no `modulepreload` do `index.html`. Os testes verificam isso.
+
+### Criterios de aceite da v5
+
+- Registrar, conferir, exportar e corrigir funcionam no computador e no celular.
+- `Desfazer` devolve a colecao ao estado anterior ao registro.
+- A colecao salva por versoes anteriores abre sem mudancas.
+- O app abre sem internet depois do primeiro acesso.
+- O texto sobre as cores de toda selecao tem contraste minimo de 4,5.
+- Modo escuro e `reduzir movimento` do aparelho sao respeitados.

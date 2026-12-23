@@ -16,7 +16,15 @@ function normalizeAlias(value) {
   return normalizeLine(value).replace(/[^a-z0-9]+/g, "");
 }
 
+const aliasesByAlbum = new WeakMap();
+
+// A previa do registro rele a lista a cada tecla: os apelidos sao montados uma vez por album.
 function candidateAliases(albumIndex) {
+  if (!aliasesByAlbum.has(albumIndex)) aliasesByAlbum.set(albumIndex, buildCandidateAliases(albumIndex));
+  return aliasesByAlbum.get(albumIndex);
+}
+
+function buildCandidateAliases(albumIndex) {
   const candidates = [];
 
   for (const section of albumIndex.album.sections) {
@@ -63,7 +71,7 @@ function addSticker(items, warnings, section, number, rawLine, albumIndex) {
       raw: rawLine,
       section,
       number,
-      message: `${section.name} ${number} nao existe neste album.`
+      message: `${section.name} ${number} não existe neste álbum.`
     });
     return;
   }
@@ -87,7 +95,7 @@ export function parseStructuredStickerList(input, albumIndex) {
     working = working.replace(/\b([a-z]{2,4})(\d{1,3})(?=\D|$)/g, (match, alias, rawNumber) => {
       const section = findSectionByCompactAlias(alias, albumIndex);
       if (!section) {
-        warnings.push({ status: "unknown-section", raw: rawLine, message: `Nao foi possivel identificar a secao em "${match}".` });
+        warnings.push({ status: "unknown-section", raw: rawLine, message: `Não foi possível identificar a seção em "${match}".` });
         return " ";
       }
 
@@ -103,7 +111,7 @@ export function parseStructuredStickerList(input, albumIndex) {
     const sectionMatch = findSectionAtStart(tokens, albumIndex);
     if (!sectionMatch) {
       if (/\d/.test(working) && !matchedGluedToken) {
-        warnings.push({ status: "unknown-section", raw: rawLine, message: `Nao foi possivel identificar a secao em "${rawLine.trim()}".` });
+        warnings.push({ status: "unknown-section", raw: rawLine, message: `Não foi possível identificar a seção em "${rawLine.trim()}".` });
       }
       continue;
     }
@@ -112,7 +120,7 @@ export function parseStructuredStickerList(input, albumIndex) {
     const numbers = numbersFromText(remaining);
     if (numbers.length === 0) {
       if (!hadProgress && !matchedGluedToken) {
-        warnings.push({ status: "missing-number", raw: rawLine, section: sectionMatch.section, message: `Nenhum numero foi identificado em "${rawLine.trim()}".` });
+        warnings.push({ status: "missing-number", raw: rawLine, section: sectionMatch.section, message: `Nenhum número foi identificado em "${rawLine.trim()}".` });
       }
       continue;
     }

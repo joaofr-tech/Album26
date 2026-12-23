@@ -28,7 +28,7 @@ export function applyParsedCommands(collection, parsedCommands) {
     if (command.status !== "valid") {
       results.push(command);
     } else if (isOwned(next, command.sticker.id)) {
-      results.push({ ...command, status: "already-owned", message: command.section.name + " " + command.number + " ja esta registrada" });
+      results.push({ ...command, status: "already-owned", message: command.section.name + " " + command.number + " já está registrada" });
     } else {
       next = setOwned(next, command.sticker.id, true);
       changed = true;

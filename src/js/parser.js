@@ -242,14 +242,14 @@ export function parseStickerCommands(input, albumIndex) {
     activeSectionHasNumber = true;
     const sticker = albumIndex.stickersBySectionAndNumber.get(`${section.id}:${number}`);
     if (!sticker) {
-      results.push({ status: "missing-sticker", raw, section, number, message: `${section.name} ${number} nao existe neste album.` });
+      results.push({ status: "missing-sticker", raw, section, number, message: `${section.name} ${number} não existe neste álbum.` });
       return;
     }
     results.push({ status: "valid", raw, section, number, sticker, message: `${section.name} ${number}` });
   };
 
   const reportMissingNumber = (section, raw) => {
-    results.push({ status: "missing-number", raw, section, message: `Nenhum numero foi identificado em "${raw}".` });
+    results.push({ status: "missing-number", raw, section, message: `Nenhum número foi identificado em "${raw}".` });
   };
 
   for (let position = 0; position < tokens.length;) {
@@ -286,7 +286,7 @@ export function parseStickerCommands(input, albumIndex) {
     pendingNumbers = [];
     pendingNumbersAreSafe = false;
     if (token.type === "word" && !unknownWordRun) {
-      results.push({ status: "unknown-section", raw: token.value, message: `Nao foi possivel identificar a secao "${token.value}".` });
+      results.push({ status: "unknown-section", raw: token.value, message: `Não foi possível identificar a seção "${token.value}".` });
       unknownWordRun = true;
     }
     position += 1;

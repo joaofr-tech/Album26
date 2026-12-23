@@ -39,19 +39,3 @@ export function formatNeededStickersResult(result) {
 
   return lines.join("\n");
 }
-
-export function neededStickersResultRows(result) {
-  const rows = [];
-
-  if (result.total === 0) {
-    rows.push({ status: "manual", message: "Nenhuma figurinha necessaria desta lista." });
-  } else {
-    rows.push({ status: "manual", message: `${result.total} figurinhas desta lista ainda faltam.` });
-    for (const group of result.groups) {
-      rows.push({ status: "manual", message: `${group.section.name}: ${formatNumberRanges(group.numbers)}` });
-    }
-  }
-
-  for (const warning of result.warnings) rows.push({ status: "error", message: warning.message });
-  return rows;
-}
